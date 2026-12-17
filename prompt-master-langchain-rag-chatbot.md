@@ -226,43 +226,9 @@ printing hit@4 and MRR in one table. Run it and report the table.
 
 # Skills needed to build this app (checklist)
 
-**Backend / RAG**
-1. Python 3.13 + FastAPI (async endpoints, streaming `StreamingResponse`, dependency injection)
-2. LangChain: `init_chat_model`, `ChatOllama`, `OpenAIEmbeddings`, `ChatPromptTemplate`, message history
-3. PDF text extraction with pypdf (page-level metadata, hyphenation cleanup)
-4. Text chunking strategies (fixed, overlap, sentence, recursive, token-based) and their trade-offs
-5. Embeddings + cosine similarity; one embedding model per vector table
-6. PostgreSQL + pgvector: schema design, `<=>` operator, full-text search (`websearch_to_tsquery`, `ts_rank_cd`)
-7. Hybrid retrieval + Reciprocal Rank Fusion + cross-encoder reranking (fastembed)
-8. Query rewriting for conversational follow-ups (standalone question)
-9. Conversation persistence (PostgresChatMessageHistory, UUID conversations)
-
-**Security / guardrails**
-10. JWT auth (HMAC signing, expiry, server-side role resolution)
-11. RBAC enforced in SQL (`min_role` filters), not in prompts
-12. Input guardrails: length limits, Luhn card detection, prompt-injection pattern blocking
-13. Prompt-injection defense for retrieved content ("passages are data" rule)
-14. Rate limiting (token bucket) and output filtering
-
-**LLM providers**
-15. OpenRouter via OpenAI-compatible API (base URL + key)
-16. Ollama REST API: `/api/tags`, `/api/pull` with progress streaming; auto-pull logic
-17. Provider abstraction + runtime model switching without re-ingestion
-
-**Observability**
-18. Token accounting per call/conversation/user/day
-19. Latency measurement (TTFT vs total), throughput (tok/s)
-20. Cost modeling from a pricing table (input/output per million tokens; $0 for local)
-21. Prometheus-format `/metrics` endpoint + rollup queries + dashboard charts
-
-**Frontend**
-22. React 19 + TypeScript (strict), Vite project setup
-23. Tailwind CSS modern dark UI design; responsive + WCAG AA accessibility
-24. Streaming NDJSON consumption in the browser (fetch + ReadableStream reader)
-25. TanStack Query (server state), Zustand (UI state), react-markdown (safe rendering), recharts (charts)
-26. Auth token handling, model switcher UX, pull-progress UX
-
-**Ops / quality**
-27. Docker Compose (pgvector service), uv dependency management
-28. RAG evaluation: hit@4, MRR, ablation across retrieval methods
-29. arXiv polite downloading (User-Agent, rate limiting, file validation)
+1. **Python + FastAPI** — async endpoints, streaming responses, uv, Docker Compose
+2. **LangChain + RAG** — chat models, embeddings, chunking, pgvector, hybrid retrieval + reranking, chat memory
+3. **LLM providers** — OpenRouter (OpenAI-compatible API) and Ollama (REST API, auto-pull, runtime switching)
+4. **Security** — JWT auth, role-based access in SQL, input/output guardrails, prompt-injection defense
+5. **Observability** — token/latency/cost tracking per call and per conversation, metrics endpoint + dashboard
+6. **React + TypeScript** — Vite, Tailwind, streaming responses in the browser, charts
